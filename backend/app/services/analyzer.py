@@ -526,10 +526,15 @@ Return JSON only.
         print("INVALID AI JSON RESPONSE:")
         print(cleaned_content[-3000:])
 
+        finish_reason = response.choices[0].finish_reason
+
         raise RuntimeError(
-        f"The AI returned invalid JSON. "
-        f"Reason: {exc}. "
-        f"Response length: {len(content)} characters."
+            f"The AI returned invalid JSON. "
+            f"Reason: {exc}. "
+            f"Finish reason: {finish_reason}. "
+            f"Model: {MODEL}. "
+            f"Response length: {len(content)} characters. "
+            f"Response ID: {response.id}"
          ) from exc
     
     if not isinstance(result, dict):
