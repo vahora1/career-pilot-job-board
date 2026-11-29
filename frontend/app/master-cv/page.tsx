@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { ChangeEvent, ReactNode } from "react";
 import DashboardSidebar from "../components/DashboardSidebar";
 import DashboardHeader from "../components/DashboardHeader";
-import { uploadCV } from "../../lib/api";
+
 import { apiFetch } from "../../lib/api";
 
 
@@ -118,7 +118,18 @@ export default function MasterCVPage() {
     setUploadSuccess("");
 
     try {
-      const result = (await uploadCV(file)) as CVUploadResponse;
+      const formData = new FormData();
+      formData.append("file", file);
+
+      const response = await apiFetch("/api/cv/upload", {
+        method: "POST",
+        body: formData,
+      });
+
+      if (!response.ok) {
+        throw new Error(await response.text());}
+
+      const result = (await response.json()) as CVUploadResponse;
 
       if (!result.master_cv) {
         throw new Error("The backend returned the extracted text but no structured Master CV.");
