@@ -34,6 +34,8 @@ frontend_url = os.getenv("FRONTEND_URL", "").strip()
 
 allowed_origins = [
     "http://localhost:3000",
+    "https://deluxe-zuccutto-bc5dba.netlify.app",
+    os.getenv("FRONTEND_URL", ""),
 ]
 
 if frontend_url:
