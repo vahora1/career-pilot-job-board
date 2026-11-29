@@ -1,26 +1,32 @@
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
 
-export async function uploadCV(file: File) {
-  const formData = new FormData();
+const API_BASE_URL = (
+  process.env.NEXT_PUBLIC_API_URL ||
+  "http://localhost:8000"
+).replace(/\/+$/, "");
 
-  formData.append("file", file);
-
+export async function apiFetch(
+  endpoint: string,
+  options: RequestInit = {}
+) {
   const response = await fetch(
-    `${API_BASE_URL}/api/cv/upload`,
+    `${API_BASE_URL}${endpoint.startsWith("/") ? endpoint : `/${endpoint}`}`,
     {
-      method: "POST",
-      body: formData,
+      ...options,
+      credentials: "include",
+      headers: {
+        ...options.headers,
+      },
     }
   );
 
   if (!response.ok) {
     const message = await response.text();
-
     throw new Error(
-      message || "CV upload failed"
+      `API Error ${response.status}: ${message}`
     );
   }
 
-  return response.json();
+  return response;
 }
+
+export { API_BASE_URL };
