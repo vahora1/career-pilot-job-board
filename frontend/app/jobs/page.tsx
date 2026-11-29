@@ -2,8 +2,8 @@
 
 import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
+import { apiFetch } from "../../lib/api";
 
-const API = "http://localhost:8000";
 
 type Job = {
   id: number; initials: string; title: string; company: string; match: number;
@@ -186,7 +186,7 @@ export default function JobsPage() {
   async function loadTailoredCVs() {
     setLoadingTailored(true);
     try {
-      const response = await fetch(`${API}/api/cv/tailored`, { cache: "no-store" });
+      const response = await apiFetch("/api/cv/tailored", { cache: "no-store" });
       if (!response.ok) throw new Error("Could not load saved tailored CVs.");
       const data = await response.json();
       setTailoredCVs(Array.isArray(data) ? data : []);
@@ -201,7 +201,7 @@ export default function JobsPage() {
     let active = true;
     (async () => {
       try {
-        const response = await fetch(`${API}/api/cv/current`, { cache: "no-store" });
+        const response = await apiFetch("/api/cv/current", { cache: "no-store" });
         if (response.status === 404) return;
         if (!response.ok) throw new Error("Unable to load the saved Master CV.");
         const data = await response.json();
@@ -243,8 +243,8 @@ export default function JobsPage() {
       setError("Upload a readable Master CV containing at least 50 characters first."); setBusy(null); return;
     }
     try {
-      const endpoint = action === "tailor" ? `${API}/api/cv/tailor` : `${API}/api/jobs/analyze`;
-      const response = await fetch(endpoint, {
+      const endpoint = action === "tailor" ? "/api/cv/tailor" : "/api/jobs/analyze";
+      const response = await apiFetch(endpoint, {
         method: "POST", headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           master_cv: cv.text,

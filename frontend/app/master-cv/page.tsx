@@ -5,6 +5,7 @@ import type { ChangeEvent, ReactNode } from "react";
 import DashboardSidebar from "../components/DashboardSidebar";
 import DashboardHeader from "../components/DashboardHeader";
 import { uploadCV } from "../../lib/api";
+import { apiFetch } from "../../lib/api";
 
 
 type Experience = {
@@ -61,8 +62,8 @@ export default function MasterCVPage() {
 
     async function loadSavedMasterCV() {
       try {
-        const response = await fetch(
-          `${API_BASE_URL}/api/cv/current`,
+        const response = await apiFetch(
+          "/api/cv/current",
           { cache: "no-store" }
         );
 

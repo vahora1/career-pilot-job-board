@@ -4,9 +4,9 @@
 import { useEffect, useState } from "react";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
+import { apiFetch } from "../../lib/api";
 
-const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+
 
 type Experience = {
   employer?: string;
@@ -47,7 +47,7 @@ export default function ProfilePage() {
   useEffect(() => {
     async function loadProfile() {
       try {
-        const response = await fetch(`${API_BASE_URL}/api/cv/current`);
+        const response = await apiFetch("/api/cv/current");
 
         if (response.status === 404) {
           setError("Upload your Master CV first to populate your profile.");

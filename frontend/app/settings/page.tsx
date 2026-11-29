@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import DashboardHeader from "../components/DashboardHeader";
 import DashboardSidebar from "../components/DashboardSidebar";
+import { apiFetch } from "../../lib/api";
 
 type Settings = {
   ai_provider: string;
@@ -265,7 +266,7 @@ export default function SettingsPage() {
     setError("");
 
     try {
-      const response = await fetch(API, {
+      const response = await apiFetch(API, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
