@@ -3,8 +3,8 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { useState } from "react";
 import { apiFetch } from "../../lib/api";
+import { useEffect, useState } from "react";
 
 const items = [
   { label: "Dashboard", href: "/dashboard", icon: "▦" },
@@ -18,6 +18,28 @@ export default function DashboardSidebar() {
   const pathname = usePathname();
   const router = useRouter();
   const [signingOut, setSigningOut] = useState(false);
+
+  const [fullName, setFullName] = useState("");
+
+
+  useEffect(() => {
+    async function loadProfile() {
+      try {
+        const response = await apiFetch("/api/auth/me");
+        const data = await response.json();
+
+        setFullName(data.user.full_name);
+      } catch (error) {
+        console.error("Could not load profile name:", error);
+      }
+    }
+
+    loadProfile();
+  }, []);
+
+  const initials = fullName
+    ? fullName.trim().split(/\s+/).map((part) => part[0]). join("").slice(0, 2).toUpperCase(): "U";
+  
 
   async function handleSignOut() {
     try {
@@ -111,11 +133,13 @@ export default function DashboardSidebar() {
 
         <div className="mt-4 flex items-center gap-3 border-t border-white/10 px-2 pt-4">
           <div className="flex h-9 w-9 items-center justify-center rounded-full bg-violet-500 text-xs font-semibold">
-            HS
+            {initials}
           </div>
           <div className="min-w-0 flex-1">
-            <div className="truncate text-sm font-medium">Heena Vahora</div>
-            <div className="text-[11px] text-slate-400">Data Scientist</div>
+            <div className="truncate text-sm font-medium">
+              {fullName || "Loading profile..."}
+            </div>
+          <div className="text-[11px] text-slate-400">Data Scientist</div>
           </div>
         </div>
 
