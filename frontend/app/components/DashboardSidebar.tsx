@@ -1,7 +1,10 @@
+
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
+import { useState } from "react";
+import { apiFetch } from "../../lib/api";
 
 const items = [
   { label: "Dashboard", href: "/dashboard", icon: "▦" },
@@ -13,6 +16,25 @@ const items = [
 
 export default function DashboardSidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+  const [signingOut, setSigningOut] = useState(false);
+
+  async function handleSignOut() {
+    try {
+      setSigningOut(true);
+
+      await apiFetch("/api/auth/logout", {
+        method: "POST",
+      });
+
+      router.replace("/login");
+      router.refresh();
+    } catch (error) {
+      console.error("Sign out failed:", error);
+      alert("Could not sign out. Please try again.");
+      setSigningOut(false);
+    }
+  }
 
   return (
     <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col bg-[#0d162b] text-white lg:flex">
@@ -38,6 +60,7 @@ export default function DashboardSidebar() {
       <nav className="mt-3 space-y-1 px-3">
         {items.map((item) => {
           const active = pathname === item.href;
+
           return (
             <Link
               key={item.label}
@@ -48,9 +71,14 @@ export default function DashboardSidebar() {
                   : "text-slate-300 hover:bg-white/5 hover:text-white"
               }`}
             >
-              {active && <span className="absolute left-0 h-6 w-0.5 rounded-r bg-indigo-400" />}
-              <span className="w-5 text-center text-base opacity-90">{item.icon}</span>
+              {active && (
+                <span className="absolute left-0 h-6 w-0.5 rounded-r bg-indigo-400" />
+              )}
+              <span className="w-5 text-center text-base opacity-90">
+                {item.icon}
+              </span>
               <span>{item.label}</span>
+
               {item.badge && (
                 <span className="ml-auto rounded-full bg-white/10 px-2 py-0.5 text-[10px] text-slate-300">
                   {item.badge}
@@ -73,7 +101,9 @@ export default function DashboardSidebar() {
 
       <div className="mt-auto p-3">
         <div className="rounded-xl border border-indigo-400/20 bg-indigo-500/10 p-4">
-          <div className="text-xs font-semibold text-indigo-200">3 new matches today</div>
+          <div className="text-xs font-semibold text-indigo-200">
+            3 new matches today
+          </div>
           <div className="mt-1 text-[11px] leading-4 text-slate-400">
             Your profile attracted new roles
           </div>
@@ -87,8 +117,16 @@ export default function DashboardSidebar() {
             <div className="truncate text-sm font-medium">Heena Vahora</div>
             <div className="text-[11px] text-slate-400">Data Scientist</div>
           </div>
-          <span className="text-slate-500">⌄</span>
         </div>
+
+        <button
+          onClick={handleSignOut}
+          disabled={signingOut}
+          className="mt-4 flex h-11 w-full items-center gap-3 rounded-xl px-3 text-sm font-medium text-red-300 transition hover:bg-red-500/10 hover:text-red-200 disabled:cursor-not-allowed disabled:opacity-50"
+        >
+          <span className="w-5 text-center">↪</span>
+          {signingOut ? "Signing out..." : "Sign Out"}
+        </button>
       </div>
     </aside>
   );
