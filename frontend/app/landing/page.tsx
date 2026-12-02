@@ -151,7 +151,7 @@ export default function HomePage() {
               {["Data Scientist", "ML Engineer", "Business Analyst", "Project Manager"].map((job) => (
                 <a
                   key={job}
-                  href={`/jobs?search=${encodeURIComponent(job)}`}
+                  href={`https://www.indeed.com/jobs?q=${encodeURIComponent(job)}`}
                   className="rounded-full border border-[#ded0ed] bg-white/70 px-3 py-2 transition hover:border-purple-400 hover:bg-white hover:text-purple-700"
                 >
                   {job}
@@ -371,7 +371,7 @@ export default function HomePage() {
               Make your job search smarter with AI-powered CVs, relevant opportunities and one organised workspace.
             </p>
           </div>
-          <a href="/register" className="relative shrink-0 rounded-xl bg-white px-7 py-4 text-sm font-bold text-[#5b1bb0] shadow-lg transition hover:-translate-y-1">
+          <a href="/signup" className="relative shrink-0 rounded-xl bg-white px-7 py-4 text-sm font-bold text-[#5b1bb0] shadow-lg transition hover:-translate-y-1">
             Get Started Free →
           </a>
         </div>
