@@ -13,6 +13,9 @@ export default defineConfig({
     },
     env: {
       ASSETS: bindings.assets(),
-    },
+      NEXT_PUBLIC_API_URL: bindings.text(
+        "https://career-pilot-job-board.onrender.com"
+        ), 
+     },
   }),
 });

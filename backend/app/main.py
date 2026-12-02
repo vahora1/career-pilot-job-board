@@ -5,6 +5,7 @@ from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from starlette.middleware.sessions import SessionMiddleware
 
+
 from app.api.cv import router as cv_router
 from app.api.jobs import router as jobs_router
 from app.api.settings import router as settings_router
@@ -35,6 +36,7 @@ frontend_url = os.getenv("FRONTEND_URL", "").strip()
 allowed_origins = [
     "http://localhost:3000",
     "https://deluxe-zuccutto-bc5dba.netlify.app",
+    "https://careerpilot-frontend.av6431.workers.dev",
     os.getenv("FRONTEND_URL", ""),
 ]
 
